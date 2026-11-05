@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "size": {
+    "w": 10.6,
+    "d": 8.6
+  },
+  "departments": [
+    {
+      "id": "main",
+      "name": "メイン",
+      "rugColor": "#e8e2d0"
+    }
+  ],
+  "islands": [],
+  "props": []
+}
