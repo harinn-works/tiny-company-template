@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "director": {
+    "issue": null
+  },
+  "rooms": [
+    {
+      "id": "free",
+      "name": "フリー部屋",
+      "slot": 0,
+      "archived": false
+    }
+  ]
+}
