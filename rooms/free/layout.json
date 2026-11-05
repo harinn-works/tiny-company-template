@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "size": {
+    "w": 10.6,
+    "d": 8.6
+  },
+  "departments": [],
+  "islands": [],
+  "props": [],
+  "soloArea": {
+    "desks": [
+      {
+        "issue": null
+      },
+      {
+        "issue": null
+      },
+      {
+        "issue": null
+      }
+    ]
+  }
+}
