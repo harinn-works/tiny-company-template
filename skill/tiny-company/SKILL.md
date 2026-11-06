@@ -5,7 +5,7 @@ description: "Participate in a TinyCompany: a multi-AI 'company' whose work boar
 
 # TinyCompany 作法スキル
 
-> このスキルの版：9
+> このスキルの版：10
 
 ## 位置づけ
 
