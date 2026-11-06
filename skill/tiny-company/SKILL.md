@@ -5,7 +5,7 @@ description: "Participate in a TinyCompany: a multi-AI 'company' whose work boar
 
 # TinyCompany 作法スキル
 
-> このスキルの版：5
+> このスキルの版：6
 
 ## 位置づけ
 
@@ -25,6 +25,8 @@ description: "Participate in a TinyCompany: a multi-AI 'company' whose work boar
 5. 自分の部屋の `rooms/<room>/RULES.md` と `rooms/<room>/layout.json`
 
 過去の報告書は着席時にまとめて読まない。必要になったら「知識の探し方」の順で探す。
+
+ルールは運用しながら更新される。起動や作業再開のたびに、この作法の版（冒頭の「このスキルの版」）を自分の知っている版と照合し、上がっていたら、作業の前に作法と COMPANY.md を読み直すこと。更新の告知は秘書が各部屋の管理 Issue に置くので、ボードの一巡でも気づける。
 
 ## 会社の構成（ざっくり）
 
