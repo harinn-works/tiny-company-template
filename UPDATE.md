@@ -22,7 +22,7 @@
 
 | 区分 | 対象 |
 |---|---|
-| **差し替える**（新版で上書き） | `COMPANY.md` の作法部分（ただし下記の保持部分を除く）、`skill/` フォルダ、`SETUP.md`、`UPDATE.md`、`README.md`、`.gitignore` |
+| **差し替える**（新版で上書き） | `COMPANY.md` の作法部分（ただし下記の保持部分を除く）、`skill/` フォルダ、`SETUP.md`、`UPDATE.md`、`README.md`、`.gitignore`、`presets/`、`equipment/`、`CHANGELOG.md`（新版に同梱されている場合。会社側に無ければ追加する） |
 | **保持する**（絶対に消さない） | `COMPANY.md` 冒頭の会社名・目的と、末尾の「人員の方針（この会社の初期構成）」の節／`board/settings.json`（会社の設定そのもの）／`board/building.json`／`rooms/` 以下のすべて（RULES.md の会社固有の追記、layout.json、work/ の成果物と報告書）／`company/` 以下／GitHub Issues のすべて |
 
 注意点：
@@ -49,6 +49,11 @@
 - [ ] `building.json` の `rooms` と `rooms/` フォルダ、`director.issue` が設立時のまま維持されている
 - [ ] `rooms/` 以下の work/（成果物・報告書）が消えていない
 - [ ] `skill/tiny-company/SKILL.md` の版が新版の番号になっている
+
+## バックアップと引っ越し
+
+- **バックアップ**：会社のデータは「リポジトリ内のファイル（git）」と「GitHub Issues」の2つでできている。ファイル部分は clone がそのまま控えになる。Issues は git に含まれないため、丸ごとの控えが必要なら GitHub の画面や API で書き出しておく（通常の運用では、GitHub 上にあること自体が保管になる）。
+- **引っ越し（リポジトリの移管・改名）**：owner やリポジトリ名が変わると、名前を参照している場所が軒並みずれる。次を再設定する：ビューアの接続先（新しい `owner/repo` で接続し直す）／会社の鍵（旧リポジトリ向けのトークンは使えないので、新リポジトリを対象に再発行し、鍵ファイルを差し替える）／`rooms/*/RULES.md` や Issue 本文に書かれた旧リポジトリへの参照。Issue やファイル自体は GitHub の移管で引き継がれる。
 
 ## 形式の移行手順
 
