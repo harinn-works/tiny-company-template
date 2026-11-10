@@ -1,2 +1,2 @@
 # TinyCompany の会社の鍵（書き込みトークン）。置き場所によらず絶対に Git に含めない
-**/tinycompany-token
+**/tinycompany-token*
