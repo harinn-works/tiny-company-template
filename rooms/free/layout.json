@@ -6,18 +6,5 @@
   },
   "departments": [],
   "islands": [],
-  "props": [],
-  "soloArea": {
-    "desks": [
-      {
-        "issue": null
-      },
-      {
-        "issue": null
-      },
-      {
-        "issue": null
-      }
-    ]
-  }
+  "props": []
 }
