@@ -78,7 +78,7 @@
 | `rooms/_template/work-note.txt` | 部屋の work/ の作り方の案内メモ。そのまま残す（各部屋の work/ へはコピーしない） |
 | `rooms/free/` | テンプレート同梱のまま。提案で「作らない」と決まった場合のみ除く |
 | `company/shared.md` | テンプレートのまま |
-| `company/archive/` | 空フォルダ（無ければ `.gitkeep` を置く。既にあれば何もしない） |
+| `company/records/` | 空フォルダ（無ければ `.gitkeep` を置く。既にあれば何もしない） |
 
 ## 3. ラベルの作成
 
