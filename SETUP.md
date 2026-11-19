@@ -121,7 +121,20 @@ COMPANY.md の「社長室の初期構築手順」に従う（社長の役割や
 
 ビューアや道具が会社リポジトリへ書き込むには、会社専用のトークン（会社の鍵）が1本要る。§6 の完了報告でビューアを案内する前に、ここで利用者と一緒に作っておく。
 
-1. GitHub の Settings → Developer settings → Personal access tokens → Fine-grained tokens で、新しいトークンを発行する。発行の操作は利用者自身に行ってもらい、トークンの値をチャットなどに貼らせないこと。
+**利用者への案内のしかた（必須）**：この節の内容は要約して流さず、発行画面の操作を1ステップずつ利用者に提示して案内すること。利用者は「どこを押すか」までは知らない前提で、次の順で案内する。
+
+1. GitHub の右上のアイコン → Settings → 左下の Developer settings → Personal access tokens → Fine-grained tokens →「Generate new token」
+2. Token name は、会社が分かる名前（例：`tinycompany-<会社名>`）
+3. Expiration は、選べる範囲の長め（90日、または用意されている最長）
+4. Repository access は「Only select repositories」で、この会社のリポジトリだけを選ぶ
+5. Repository permissions で Issues と Contents を「Read and write」にする（それ以外は付けない）
+6. 「Generate token」を押すと、値が1回だけ表示される。その値を鍵ファイル（下の4・5）に1行で保存してもらう。値をチャットや Issue に貼らないよう、案内の最初に伝える
+
+発行と保存が終わったことを利用者が伝えたら、次に進む。
+
+（以下は案内役のための補足）
+
+1. 発行の操作は利用者自身に行ってもらう。トークンの値をチャットなどに貼らせないこと。
 2. 対象リポジトリは、この会社リポジトリだけに絞る。Repository permissions は Issues と Contents を Read and write にする（それ以外は付けない）。この権限で、ラベル作成・Issue 作成・ファイル配置まで設立と運用の操作は賄える。
 3. 有効期限は、発行画面で選べる範囲の**長め**（例：90日、または用意されている最長）を目安にする。短い期限だと、切れたときにビューア・フック・拡張が一斉に止まる。発行日と期限は、利用者が分かる場所（鍵ファイルの隣のメモなど、リポジトリの外）に控えてもらう。
 4. 発行されたトークンを、鍵ファイルに保存してもらう。ファイルの中身はトークンだけを1行で書く。ファイル名は `tinycompany-token` で始まる名前（既定は `tinycompany-token`。会社を複数持つ場合は会社ごとに分け、`tinycompany-token-<会社を表す名前>` にする）。
