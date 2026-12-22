@@ -1,0 +1,71 @@
+name: tc-status
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  issues: write
+concurrency:
+  group: tc-status-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  reflect:
+    if: contains(github.event.comment.body, 'tc-status') && github.event.comment.user.login != 'github-actions[bot]' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reflect declared status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          BODY: ${{ github.event.comment.body }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, re, urllib.parse, urllib.request
+
+          body = os.environ["BODY"]
+          m = re.search(r"<!--\s*tc-status\s+status=(\S+?)(?:\s+seat=(\d+))?\s*-->", body)
+          if not m:
+              print("no tc-status declaration; nothing to do")
+              raise SystemExit(0)
+          target = m.group(1)
+          colors = {"未着手": "9AA5A0", "作業中": "0E8A16", "承認待ち": "B60205", "確認待ち": "1D76DB"}
+          if target not in colors:
+              print(f"unknown status {target!r}; refusing")
+              raise SystemExit(0)
+
+          repo = os.environ["REPO"]
+          # seat=NNN があれば宣言者の席Issueを対象にする。無ければコメント先Issue。
+          issue = m.group(2) or os.environ["ISSUE"]
+          def api(method, path, payload=None):
+              req = urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}{path}",
+                  method=method,
+                  data=json.dumps(payload).encode() if payload is not None else None,
+                  headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                           "Accept": "application/vnd.github+json",
+                           "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req) as r:
+                      return r.status, json.loads(r.read() or b"null")
+              except urllib.error.HTTPError as e:
+                  return e.code, json.loads(e.read() or b"null")
+
+          _, iss = api("GET", f"/issues/{issue}")
+          current = [l["name"] for l in iss["labels"]]
+          print("current labels:", current)
+          # 赤（承認待ち）は自動で戻さない
+          if "status:承認待ち" in current and target != "承認待ち":
+              print("issue is 承認待ち; not auto-clearing red")
+              raise SystemExit(0)
+          for name in current:
+              if name.startswith("status:") and name != f"status:{target}":
+                  api("DELETE", f"/issues/{issue}/labels/{urllib.parse.quote(name, safe='')}")
+                  print("removed", name)
+          if f"status:{target}" not in current:
+              code, _ = api("POST", f"/issues/{issue}/labels", {"labels": [f"status:{target}"]})
+              if code == 422:  # label does not exist yet
+                  api("POST", "/labels", {"name": f"status:{target}", "color": colors[target]})
+                  api("POST", f"/issues/{issue}/labels", {"labels": [f"status:{target}"]})
+              print("added", f"status:{target}")
+          print("done")
+          PYEOF

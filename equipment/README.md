@@ -5,6 +5,7 @@
 | ファイル | 中身 | 設置の入口 |
 |---|---|---|
 | `codex-hook-kit-ps.zip` | Codex フックキット（PowerShell 単体版）。PermissionRequest フックで承認停止を検知し、席 Issue を承認待ちにする | 展開して、中の README.md の手順 |
+| `ai-link/` | AI間連携の任意装備。初期設定手順・メタデータ規約（README.md）と帽子自動反映ワークフロー（tc-status.yml） | `ai-link/README.md` の手順 |
 | `chatgpt-detector-extension.zip` | ChatGPT 検知拡張（Chrome 拡張）。承認ダイアログの出現を検知して席 Issue を承認待ちにする | 展開して、中の README.md の手順（`chrome://extensions` から読み込む） |
 
 注意：ChatGPT 検知拡張の、承認ダイアログを見分けるセレクタは**仮置き**です。実際のダイアログ画面に合わせて調整が必要な場合があります。設置を補助する AI は、実画面で検知できることを確認してから「使える」と報告してください。
