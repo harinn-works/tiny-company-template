@@ -16,6 +16,8 @@
 - Codex の session ID は初回実行の JSONL `thread.started` から取得して保存し、
   次回は明示IDで `codex exec resume` する（--last は使わない）。
 - 認識確認フェーズ（phase=recognition）は読み取り専用サンドボックスで実行する。
+- config の任意項目 `model` が設定されていれば、初回・再開とも
+  `codex exec --model <model>` で明示する。未設定なら CLI の既定に任せる。
 
 設定は config.json（config.example.json 参照）。トークンは設定ファイルに書かず、
 token_file（鍵ファイル）か環境変数 TC_GITHUB_TOKEN から読む。
@@ -46,6 +48,11 @@ def load_config(path):
     cfg.setdefault("state_file", os.path.join(os.path.dirname(os.path.abspath(path)), "state.json"))
     cfg.setdefault("codex_command", ["codex"])
     cfg.setdefault("require_approval_ref", True)
+    model = cfg.get("model")
+    if model is not None:
+        if not isinstance(model, str) or not model.strip():
+            raise SystemExit("config model must be a non-empty string or null")
+        cfg["model"] = model.strip()
     return cfg
 
 
@@ -196,11 +203,14 @@ def run_codex(cfg, state, req):
     # `codex exec resume` には --sandbox が無い（実機ヘルプ確認済み）ため、
     # 再開時は -c sandbox_mode=... の設定上書きで指定する。
     sandbox = "read-only" if req["phase"] == "recognition" else "workspace-write"
+    # 実機ヘルプ確認済み：exec／exec resume の両方に -m/--model がある。
+    model_args = ["--model", cfg["model"]] if cfg.get("model") else []
     if state.get("session_id"):
         cmd += ["exec", "resume", "--json", "-c", f'sandbox_mode="{sandbox}"',
-                state["session_id"]]
+                *model_args, state["session_id"]]
     else:
-        cmd += ["exec", "--json", "-C", cfg["workdir"], "--sandbox", sandbox]
+        cmd += ["exec", "--json", "-C", cfg["workdir"], "--sandbox", sandbox,
+                *model_args]
     cmd += [prompt]
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=cfg.get("timeout_seconds", 3600))
     session_id, final = state.get("session_id"), ""

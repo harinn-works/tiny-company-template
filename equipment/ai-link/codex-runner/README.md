@@ -17,6 +17,8 @@
 
 認識確認フェーズは初回・再開とも読み取り専用サンドボックスで実行する（`codex exec resume` には `--sandbox` が無いため、再開時は `-c sandbox_mode="read-only"` で指定する）。実装フェーズは `workspace-write` を明示する。
 
+モデルは config の任意項目 `model` で明示できる。文字列を設定すると、初回・再開とも `codex exec --model <model>` として渡す。未設定または `null` の場合は Codex CLI の既定モデルに任せる。会社アカウントで既定モデルが利用できず HTTP 400 等になる場合は、そのアカウントで利用可能なモデル名を `model` に設定すること。
+
 ## 安全側の既定
 
 - 承認参照を照合できない依頼は実行せず、human_wait 報告を残す（`require_approval_ref`）。照合は approvalRef のコメント実在＋tc-approval マーカーまで行い、文字列の有無では通さない
@@ -29,7 +31,7 @@
 ## 設置（PC側）
 
 1. このフォルダを PC の会社専用ディレクトリへコピーする（例：`C:\Users\<user>\tinycompany\<会社名>\codex-runner\`）
-2. `config.example.json` を `config.json` にコピーし、repo・見張るIssue・Codex席番号・承認済み作業ディレクトリ・鍵ファイルのパスを書く。最初は1部屋・部長1席・Codex1席・仕事Issue1件に固定する
+2. `config.example.json` を `config.json` にコピーし、repo・見張るIssue・Codex席番号・承認済み作業ディレクトリ・鍵ファイルのパスを書く。CLIの既定モデルがそのアカウントで使えない場合は、利用可能なモデル名を任意項目 `model` に書く（未設定・`null` なら既定に任せる）。最初は1部屋・部長1席・Codex1席・仕事Issue1件に固定する
 3. 動作確認：`python runner.py --config config.json --once --dry-run`
 4. 常駐は Windows スケジュールタスクでログオン時に起動する（対話セッション実行が要る環境では `/IT`）。例：
    `schtasks /Create /TN tinycompany-codex-runner /SC ONLOGON /IT /TR "python C:\path\to\runner.py --config C:\path\to\config.json"`

@@ -11,6 +11,7 @@ AI間連携に、部下がCodexなどPC上のエージェントの場合の起�
 - スキル・`equipment/ai-link/README.md`：同じ手順を追記
 - 装備：`equipment/ai-link/codex-runner/` を新設（runner.py／README／config.example.json）。依頼検知→着手宣言→Codex実行→報告投稿、処理済み依頼の再処理防止、session ID保存による明示再開、起動失敗時の human_wait
 - 装備修正（2026-12-24、版上げなし）：codex-runner の承認参照を `approvalRef=<コメントID>` の実在＋tc-approval マーカー照合に強化、認識確認の読み取り専用を再開時にも適用（`-c sandbox_mode="read-only"`）、往復上限・停止条件をランナー側でも強制
+- 装備修正（2026-12-24、版上げなし）：codex-runner の config に任意項目 `model` を追加。設定時は初回・再開とも `--model <model>` を渡し、未設定・`null` では CLI の既定モデルに任せる。会社アカウントで既定モデルが使えない場合の明示用
 
 ## 作法 v39（2026-12-23）
 
