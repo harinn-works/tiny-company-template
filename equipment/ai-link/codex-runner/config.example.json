@@ -1,0 +1,1 @@
+{"codex_command":["codex"],"issue":1,"poll_seconds":30,"repo":"owner/company-repo","require_approval_ref":true,"seat":2,"timeout_seconds":3600,"token_file":"~/.tinycompany/tinycompany-token","workdir":"C:/path/to/approved-worktree"}
