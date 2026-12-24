@@ -10,6 +10,7 @@ AI間連携に、部下がCodexなどPC上のエージェントの場合の起�
 - COMPANY.md「AI間連携（任意装備）」：PC側の見張りランナーが依頼コメントを検知して起動・再開してよい（PC起動中のみ）。人間が承認した計画の記録→承認参照つき依頼→読み取り専用の認識確認→部長の合致照合→実装依頼→マイルストーン報告→部長が人間へ、の流れと承認の線引きを明記。承認参照の無い依頼は実行せず human_wait
 - スキル・`equipment/ai-link/README.md`：同じ手順を追記
 - 装備：`equipment/ai-link/codex-runner/` を新設（runner.py／README／config.example.json）。依頼検知→着手宣言→Codex実行→報告投稿、処理済み依頼の再処理防止、session ID保存による明示再開、起動失敗時の human_wait
+- 装備修正（2026-12-24、版上げなし）：codex-runner の承認参照を `approvalRef=<コメントID>` の実在＋tc-approval マーカー照合に強化、認識確認の読み取り専用を再開時にも適用（`-c sandbox_mode="read-only"`）、往復上限・停止条件をランナー側でも強制
 
 ## 作法 v39（2026-12-23）
 
